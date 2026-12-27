@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session 07 — Dynamic Product Catalog</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #de3b3d;
+      --sale: #16a34a;
+      --soldout: #dc2626;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      padding: 3rem 1rem;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .catalog-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .catalog-header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .catalog-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .product-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+    }
+
+    .product-card.card-highlight {
+      border: 2px solid var(--accent);
+      box-shadow: 0 14px 30px -8px rgba(222, 59, 61, 0.2);
+    }
+
+    .card-image-box {
+      position: relative;
+      height: 220px;
+      background-color: #0f172a;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+    }
+
+    .badge {
+      display: none;
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .badge.badge-sale {
+      display: inline-block;
+      background: var(--sale);
+      color: #ffffff;
+    }
+
+    .badge.badge-out-of-stock {
+      display: inline-block;
+      background: var(--soldout);
+      color: #ffffff;
+    }
+
+    .card-body {
+      padding: 1.75rem;
+    }
+
+    .product-category {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .product-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.75rem;
+    }
+
+    .product-description {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .current-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .original-price {
+      display: none;
+      font-size: 1.125rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .original-price.is-discounted {
+      display: inline;
+    }
+
+    .inventory-status {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--sale);
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .inventory-status.low-stock {
+      color: #b45309;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="catalog-header">
+      <h1>Featured Showcase</h1>
+      <p>Rendered dynamically with JavaScript functions</p>
+    </header>
+
+    <main>
+      <article id="hero-product-card" class="product-card">
+        <div class="card-image-box">
+          <span id="product-img-label">[ High-Res Audio Canvas ]</span>
+          <span id="product-badge" class="badge">Sale</span>
+        </div>
+
+        <div class="card-body">
+          <span id="product-category" class="product-category">Category</span>
+          <h2 id="product-title" class="product-title">Product Title</h2>
+          <p id="product-description" class="product-description">Description copy goes here...</p>
+
+          <div class="pricing-row">
+            <span id="current-price" class="current-price">$0.00</span>
+            <span id="original-price" class="original-price">$0.00</span>
+          </div>
+
+          <p id="inventory-status" class="inventory-status">Checking stock...</p>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script src="./catalog.js"></script>
+</body>
+</html>
