@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Engineering Workshop 2026 | Registration &amp; Workshop Schedule Portal</title>
+</head>
+<body>
+  <header>
+    <h1>Web Engineering Workshop 2026</h1>
+    <p>Registration &amp; Workshop Schedule Portal</p>
+  </header>
+
+  <main>
+    <section id="registration">
+      <h2>Attendee Registration</h2>
+      <form action="/register" method="POST">
+        <p>
+          <label for="full-name">Full Name *</label>
+          <input type="text" id="full-name" name="name" required>
+        </p>
+
+        <p>
+          <label for="user-email">Email Address *</label>
+          <input type="email" id="user-email" name="email" required>
+        </p>
+
+        <p>
+          <label for="track-select">Select Workshop Track *</label>
+          <select id="track-select" name="track" required>
+            <option value="">-- Choose a Workshop Track --</option>
+            <option value="semantic-html">Semantic HTML5 &amp; DOM Architecture</option>
+            <option value="css-flexbox">Modern CSS Layouts &amp; Responsive Design</option>
+            <option value="js-memory">JavaScript Memory &amp; Control Flow</option>
+            <option value="devtools-auditing">Browser Pipeline &amp; DevTools Auditing</option>
+          </select>
+        </p>
+
+        <fieldset>
+          <legend>Attendance Mode</legend>
+          <p>
+            <input type="radio" id="mode-in-person" name="attendance-mode" value="in-person" checked>
+            <label for="mode-in-person">In-Person Attendance</label>
+          </p>
+          <p>
+            <input type="radio" id="mode-virtual" name="attendance-mode" value="virtual">
+            <label for="mode-virtual">Virtual Live Stream</label>
+          </p>
+        </fieldset>
+
+        <p>
+          <label for="special-requests">Dietary &amp; Accessibility Requirements</label>
+          <textarea id="special-requests" name="notes" rows="4"></textarea>
+        </p>
+
+        <p>
+          <input type="checkbox" id="terms-consent" name="terms" required>
+          <label for="terms-consent">I agree to the conference Code of Conduct and Terms *</label>
+        </p>
+
+        <p>
+          <button type="submit">Complete Registration</button>
+        </p>
+      </form>
+    </section>
+
+    <section id="schedule-matrix">
+      <h2>Workshop Matrix &amp; Pricing</h2>
+      <table>
+        <caption>Workshop Schedule &amp; Track Pricing Matrix</caption>
+        <thead>
+          <tr>
+            <th scope="col">Time</th>
+            <th scope="col">Session Topic</th>
+            <th scope="col">Room</th>
+            <th scope="col">Instructor</th>
+            <th scope="col">Pricing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">09:00 AM</th>
+            <td>Semantic HTML5 &amp; DOM Architecture</td>
+            <td>Hall A</td>
+            <td>Daniel Park</td>
+            <td>$120</td>
+          </tr>
+          <tr>
+            <th scope="row">11:00 AM</th>
+            <td>Modern CSS Layouts &amp; Responsive Design</td>
+            <td>Hall B</td>
+            <td>Nadia Al-Mansoor</td>
+            <td>$120</td>
+          </tr>
+          <tr>
+            <th scope="row">01:30 PM</th>
+            <td>JavaScript Memory &amp; Control Flow</td>
+            <td>Lab 204</td>
+            <td>Dr. Claire Bennett</td>
+            <td>$150</td>
+          </tr>
+          <tr>
+            <th scope="row">03:30 PM</th>
+            <td>Browser Pipeline &amp; DevTools Auditing</td>
+            <td>Lab 204</td>
+            <td>Marcus Holloway</td>
+            <td>$140</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="5">All in-person tickets include continental breakfast, catered lunch, printed audit checklists, and full access to workshop lab stations.</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Web Engineering Workshop. All rights reserved.</p>
+  </footer>
+</body>
+</html>
