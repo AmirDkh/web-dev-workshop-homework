@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session 07 — Student Gradebook &amp; Honors Dashboard</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #4338ca;
+      --mint: #15803d;
+      --amber: #b45309;
+      --rose: #dc2626;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 48px 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .dashboard-header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .dashboard-header p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .metric-card {
+      background-color: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+    }
+
+    .metric-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .metric-value {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .table-card {
+      background-color: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background-color: #f8fafc;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      font-size: 15px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .cell-name {
+      font-weight: 600;
+    }
+
+    .cell-grade {
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-honor {
+      background-color: rgba(21, 128, 61, 0.12);
+      color: var(--mint);
+    }
+
+    .badge-pass {
+      background-color: rgba(67, 56, 202, 0.1);
+      color: var(--accent);
+    }
+
+    .badge-risk {
+      background-color: rgba(220, 38, 38, 0.12);
+      color: var(--rose);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="dashboard-header">
+      <h1>Cohort Performance Dashboard</h1>
+      <p>Dynamic DOM rendering via JavaScript function pipelines</p>
+    </header>
+
+    <section class="metrics-grid" aria-label="Cohort summary metrics">
+      <article class="metric-card">
+        <p class="metric-label">Cohort Average</p>
+        <p id="stat-cohort-avg" class="metric-value">--%</p>
+      </article>
+
+      <article class="metric-card">
+        <p class="metric-label">Honor Students</p>
+        <p id="stat-honors-count" class="metric-value">--</p>
+      </article>
+
+      <article class="metric-card">
+        <p class="metric-label">At-Risk Students</p>
+        <p id="stat-risk-count" class="metric-value">--</p>
+      </article>
+    </section>
+
+    <main class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Student Name</th>
+            <th scope="col">Major</th>
+            <th scope="col">Average</th>
+            <th scope="col">Grade</th>
+            <th scope="col">Academic Status</th>
+          </tr>
+        </thead>
+        <tbody id="gradebook-tbody"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <script src="./gradebook.js"></script>
+</body>
+</html>
